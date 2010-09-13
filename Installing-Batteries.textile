@@ -1,3 +1,15 @@
+
+h2. Installing from packages
+
+Batteries is packaged in several distributions and package systems (some may have older packages):
+
+* "GODI":http://godi.camlcity.org/godi/toc/toc-3.11.html
+* "Debian":http://packages.debian.org/source/sid/ocaml-batteries
+* "Ubuntu":http://packages.ubuntu.com/source/lucid/ocaml-batteries
+** More recent package (currently Git snapshot) in the "elehack/ocaml":https://launchpad.net/~elehack/+archive/ocaml PPA
+* Gentoo via "this overlay":http://github.com/Zert/zert-portage/raw/master/layman-list.xml ("announcement":http://tech.groups.yahoo.com/group/ocaml_beginners/message/12064)
+* "Arch":http://aur.archlinux.org/packages.php?ID=21560
+
 h2. Installing from source
 
 Batteries can be installed from source by downloading and unpacking the tarball (or cloning the Git repository) and running the following commands with GNU Make:
@@ -28,14 +40,3 @@ The following variables can be used to control Make's behavior:
 </dl>
 
 The modules are installed to <tt>ocamlfind</tt>'s default installation directory.  Consult the OCamlFind documentation for how to control this via environment variables.
-
-h2. Installing from packages
-
-Batteries is packaged in several distributions and package systems (some may have older packages):
-
-* "GODI":http://godi.camlcity.org/godi/toc/toc-3.11.html
-* "Debian":http://packages.debian.org/source/sid/ocaml-batteries
-* "Ubuntu":http://packages.ubuntu.com/source/lucid/ocaml-batteries
-** More recent package (currently Git snapshot) in the "elehack/ocaml":https://launchpad.net/~elehack/+archive/ocaml PPA
-* Gentoo via "this overlay":http://github.com/Zert/zert-portage/raw/master/layman-list.xml ("announcement":http://tech.groups.yahoo.com/group/ocaml_beginners/message/12064)
-* "Arch":http://aur.archlinux.org/packages.php?ID=21560
