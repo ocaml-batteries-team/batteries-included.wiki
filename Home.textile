@@ -10,3 +10,10 @@ To get started using batteries after installation, ocamlbuild does a good job:
     @<*>: pkg_batteries,pkg_threads@
 # Use @open Batteries@ in your source files to allow referring to @BatFoo@ as just @Foo@.  This also integrates BatList and all other stdlib-extensions into the standard module names.
 # Compile with @ocamlbuild foo.byte@ where @foo@ is the name of your main module.
+
+If you're already using OMake, add the following to your OMakefile:
+@OCAMLPACKS[] += batteries@
+@OCAMLFLAGS += -thread@
+
+And if your project is really simple(one file), you can use findlib directly:
+@ocamlfind ocamlc -thread -package batteries -linkpkg foo.ml -o foo@
