@@ -1,0 +1,12 @@
+* More Unicode (thelema)
+
+* Basic unicode transcoding channels (thelema)
+
+* Bringing @*.Labels@ modules to feature-parity with their non-labelled cousins (this may require rethinking either the build system or the name of @*.Labels@ modules)
+
+* More examples.
+
+* Complete bindings for Camlp4, which make Camlp4 usable as a
+general-purpose recursive descent parser.
+
+* Documentation.
