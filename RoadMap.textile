@@ -1,3 +1,13 @@
+h2. For 2.0
+
+* remove cruft
+* audit libraries
+** `BatPervasives` compatibility with existing `Pervasives` functions
+** Sane interfaces
+** Documented defaults
+** Uniform usage of things such as Batteries IO streams
+* complete @since, @raises docs
+
 h2. General changes
 
 * More examples.
