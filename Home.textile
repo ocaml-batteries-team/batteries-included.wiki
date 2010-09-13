@@ -19,3 +19,5 @@ If you're already using OMake, add the following to your OMakefile:
 
 And if your project is really simple(one file), you can use findlib directly:
 @ocamlfind ocamlc -thread -package batteries -linkpkg foo.ml -o foo@
+
+Check out our [[RoadMap]] document to see some plans for future batteries
