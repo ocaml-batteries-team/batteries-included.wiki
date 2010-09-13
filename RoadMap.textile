@@ -11,6 +11,8 @@ general-purpose recursive descent parser.
 
 * Documentation.
 
+* More test cases
+
 * Complete OOChannel support compatible with OCamlNet, Camomile and of
 course ExtLib (Warren Harris, possibly Zack).
 
