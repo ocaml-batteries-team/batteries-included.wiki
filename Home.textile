@@ -1,5 +1,7 @@
 Welcome to the batteries-included wiki!
 
+[[InstallingBatteries]] documents how to install Batteries.
+
 "API documentation":http://thelema.github.com/batteries-included/hdoc/ is available through github.
 
 To get started using batteries after installation, ocamlbuild does a good job:
