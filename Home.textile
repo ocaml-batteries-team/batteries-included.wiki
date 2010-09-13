@@ -8,7 +8,7 @@ To get started using batteries after installation, ocamlbuild does a good job:
 
 # Use a findlib-enabled "myocamlbuild.ml":http://github.com/thelema/batteries-included/blob/master/build/myocamlbuild.ml
   Copy this file into your project directory
-# Tell @ocalmbuild@ to use batteries through a @_tags@ file:
+# Tell @ocamlbuild@ to use batteries through a @_tags@ file:
     @<*>: pkg_batteries,pkg_threads@
 # Use @open Batteries@ in your source files to allow referring to @BatFoo@ as just @Foo@.  This also integrates BatList and all other stdlib-extensions into the standard module names.
 # Compile with @ocamlbuild foo.byte@ where @foo@ is the name of your main module.
