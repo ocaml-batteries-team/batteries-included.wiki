@@ -1,1 +1,3 @@
 Welcome to the batteries-included wiki!
+
+"API documentation":http://thelema.github.com/batteries-included/hdoc/ is available through github.
