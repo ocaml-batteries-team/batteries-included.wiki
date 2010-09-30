@@ -8,36 +8,6 @@ h2. For 2.0
 ** Uniform usage of things such as Batteries IO streams
 * complete @since, @raises docs
 
-h2. General changes
-
-* More examples.
-
-* Documentation.
-
-* More test cases
-
-h2. Extra Modules
-* Complete OOChannel support compatible with OCamlNet, Camomile and of
-course ExtLib (Warren Harris, possibly Zack).
-
-* Complete bindings for OCamlNet (any volunteer?)
-
-* Complete bindings for OUnit (any volunteer?)
-
-* Support for logging (we will probably have to write this ourselves) maybe we can use an existing logging infrastructure.
-
-* The Shell parts of OCamlNet (any volunteer?)
-
-* Complete bindings for OCaml-FileUtils (any volunteer?)
-
-* Catch Me If You Can and full support for exception-less error
-management (Paolo Donadeo)
-
-* Complete bindings for OCaml-Cairo (any volunteer?), possibly as a
-higher-level module @ExtGraphics@.
-
-* ExtRatio extending Ratio
-
 h2. Improvements to existing modules
 * More Unicode (thelema)
 
@@ -45,5 +15,15 @@ h2. Improvements to existing modules
 
 * Bringing @*.Labels@ modules to feature-parity with their non-labelled cousins (this may require rethinking either the build system or the name of @*.Labels@ modules)
 
-* Complete bindings for Camlp4, which make Camlp4 usable as a
-general-purpose recursive descent parser.
+h2. Wishlist
+* Complete OOChannel support compatible with OCamlNet, Camomile and of course ExtLib.
+* Complete bindings for OCamlNet
+* Complete bindings for OUnit (?)
+* Support for logging (we will probably have to write this ourselves) maybe we can use an existing logging infrastructure.
+* The Shell parts of OCamlNet
+* Complete bindings for OCaml-FileUtils (any volunteer?)
+* Catch Me If You Can and full support for exception-less error management (Paolo Donadeo)
+* Complete bindings for OCaml-Cairo (any volunteer?), possibly as a higher-level module @ExtGraphics@.
+* ExtRatio extending Ratio
+* Complete bindings for Camlp4, which make Camlp4 usable as a general-purpose recursive descent parser.
+* Add interpolation support to pa_string ala xstrp4.
