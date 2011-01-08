@@ -2,11 +2,11 @@ Welcome to the batteries-included wiki!
 
 [[Installing Batteries]] documents how to install Batteries.
 
-"API documentation":http://thelema.github.com/batteries-included/hdoc/ is available through github.
+"API documentation":http://github.com/ocaml-batteries-team/batteries-included/hdoc/ is available through github.
 
 To get started using batteries after installation, ocamlbuild does a good job:
 
-# Use a findlib-enabled "myocamlbuild.ml":https://github.com/ocaml-batteries-team/batteries-included/blob/master/myocamlbuild.ml
+# Use a findlib-enabled "myocamlbuild.ml":https://github.com/ocaml-batteries-team/batteries-included/blob/master/examples/benchmark/myocamlbuild.ml
   Copy this file into your project directory
 # Tell @ocamlbuild@ to use batteries through a @_tags@ file:
     @<*>: pkg_batteries,pkg_threads@
