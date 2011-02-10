@@ -1,24 +1,10 @@
 Welcome to the batteries-included wiki!
 
-[[Installing Batteries]] documents how to install Batteries.
+[[Installing Batteries]] documents how to install Batteries and [[Getting Started]] documents using it in your code. 
 
-"API documentation":http://github.com/ocaml-batteries-team/batteries-included/hdoc/ is available through github.
+There are a number of [[New APIs]] provided in Batteries, and sometimes it's confusing when to use each.  Primary of these are the [[List Types][ListTypes]] which are similar to OCaml's builtin list.  
 
-To get started using batteries after installation, ocamlbuild does a good job:
-
-# Use a findlib-enabled "myocamlbuild.ml":https://github.com/ocaml-batteries-team/batteries-included/blob/master/examples/benchmark/myocamlbuild.ml
-  Copy this file into your project directory
-# Tell @ocamlbuild@ to use batteries through a @_tags@ file:
-    @<*>: pkg_batteries,pkg_threads@
-# Use @open Batteries@ in your source files to allow referring to @BatFoo@ as just @Foo@.  This also integrates BatList and all other stdlib-extensions into the standard module names.
-# Compile with @ocamlbuild foo.byte@ where @foo@ is the name of your main module.
-
-If you're already using OMake, add the following to your OMakefile:
-@OCAMLPACKS[] += batteries@
-@OCAMLFLAGS += -thread@
-
-And if your project is really simple(one file), you can use findlib directly:
-@ocamlfind ocamlc -thread -package batteries -linkpkg foo.ml -o foo@
+Detailed "API documentation":http://github.com/ocaml-batteries-team/batteries-included/hdoc/ is available through github.
 
 Check out our [[RoadMap/Wishlist|RoadMap]] document to see some plans for future batteries.
 
