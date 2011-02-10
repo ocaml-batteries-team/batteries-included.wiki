@@ -16,18 +16,24 @@ Lists are eagerly evaluated - when you map from one list to another, the result 
 `List.map (fun x -> x * 2) [1;2;3]` is immediately evaluated, the result list created in memory at once.  There is an issue with building lists from head to tail, as immutability generally requires the opposite construction order, but Batteries uses extlib's hacks to build the list in-order despite this restriction.  List has a very large library of functions.
 
 ## Lazylist
-Like list, but lazy.  The tail of the list is kept within a lazy thunk and evaluated the first time it's needed.  After that, the returned value is kept for later use.  LazyList has a more minimal library of functions.
-
-.
-
 Lazy lists are similar to lists, with the exception that their contents are only computed whenever requested. This makes them particularly useful in contexts where streams of data are to be handled.
 
 Enumerations (as featured in module `Enum`) and lazy lists are quite similar in purpose. Lazy lists are slightly higher level, insofar as no cloning is required to get them to work, which makes them slightly more useful in contexts where backtracking is common. Enumerations, on the other hand, are closer to traditional stream processing, and require more low-level marking whenever backtracking is required, but may be faster and more memory-efficient when used properly. Either choice is recommended over OCaml's built-in `Stream`.
 
 ## Enum
-Lazy but mutable.  When you get an item out of an enum, it's no longer in the enum.  This means you can't read from an enum twice.  This also means that Enum matches the semantics of (non-file) IO channels well, that can be read from only once.
+Enumerations are a representation of finite or infinite sequences of elements. In Batteries, enumerations are used pervasively, both as a uniform manner of reading and manipulating the contents of a data structure, or as a simple manner of reading or writing sequences of characters, numbers, strings, etc. from/to files, network connections or other inputs/outputs.
 
-Enum has a very large library of functions.
+Enumerations are typically computed as needed, which allows the definition and manipulation of huge (possibly infinite) sequences. Manipulating an enumeration is a uniform and often comfortable way of extracting subsequences (function `BatEnum.filter` or operator `//` et al), converting sequences into other sequences (function `BatEnum.map` or operators `/@` and `@/` et al), gathering information (function `BatEnum.scanl` et al) or performing loops (functions `BatEnum.iter` and `BatEnum.map`).
+
+For instance, function `BatRandom.enum_int` creates an infinite enumeration of random numbers. Combined with `//` and `BatEnum.map`, we may turn this into an infinite enumeration of squares of random even numbers: `map (fun x -> x * x) ( (Random.enum_int 100) // even` )
+
+Similarly, to obtain an enumeration of 50 random integers, we may use BatEnum.take, as follows: `take 50 (Random.enum_int 100)`
+
+As most data structures in Batteries can be enumerated and built from enumerations, these operations may be used also on lists, arrays, hashtables, etc. When designing a new data structure, it is usuallly a good idea to allow enumeration and construction from an enumeration.
+
+Note Enumerations are not thread-safe. You should not attempt to access one enumeration from different threads.
+
+`Enum` has a very large library of functions.
 
 ## Seq
 
