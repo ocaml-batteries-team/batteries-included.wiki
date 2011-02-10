@@ -1,4 +1,3 @@
-
 h2. Installing from packages
 
 Batteries is packaged in several distributions and package systems (some may have older packages):
@@ -6,7 +5,7 @@ Batteries is packaged in several distributions and package systems (some may hav
 * "GODI":http://godi.camlcity.org/godi/toc/toc-3.11.html
 * "Debian":http://packages.debian.org/source/sid/ocaml-batteries
 * "Ubuntu":http://packages.ubuntu.com/source/lucid/ocaml-batteries
-** More recent package (currently Git snapshot) in the "elehack/ocaml":https://launchpad.net/~elehack/+archive/ocaml PPA
+** More recent package (currently 1.3.0) in the "elehack/ocaml":https://launchpad.net/~elehack/+archive/ocaml PPA
 * Gentoo via "this overlay":http://github.com/Zert/zert-portage/raw/master/layman-list.xml ("announcement":http://tech.groups.yahoo.com/group/ocaml_beginners/message/12064)
 * "Arch":http://aur.archlinux.org/packages.php?ID=21560
 
