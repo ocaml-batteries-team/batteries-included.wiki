@@ -23,3 +23,11 @@ Lazy but mutable.  When you get an item out of an enum, it's no longer in the en
 Enum has a very large library of functions.
 
 ## Seq
+
+A sequence represents a collection of elements for which you never construct the complete representation.
+
+Basically you should use a sequence when you would prefer using a list or a lazy-list but constructing the whole list explicitly would explode your memory.
+
+All functions returning a sequence operates in time and space O(1).
+
+Note that if you want a ``consumable sequence'', you should prefer using enumerations (from module `Enum`).
