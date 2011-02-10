@@ -16,18 +16,19 @@ let () = main ()
 
 To compile this program, run `ocamlfind ocamlc -thread -package batteries -linkpkg euler001.ml -o euler001`.  Done.
 
-To get started using batteries after installation, ocamlbuild does a good job:
+If you have a larger project, ocamlbuild and OMake both work well with batteries.
 
-# Use a findlib-enabled "myocamlbuild.ml":https://github.com/ocaml-batteries-team/batteries-included/blob/master/examples/benchmark/myocamlbuild.ml
+##Ocamlbuild
+
+1. Use a findlib-enabled "myocamlbuild.ml":https://github.com/ocaml-batteries-team/batteries-included/blob/master/examples/benchmark/myocamlbuild.ml
   Copy this file into your project directory
-# Tell @ocamlbuild@ to use batteries through a @_tags@ file:
-    @<*>: pkg_batteries,pkg_threads@
-# Use @open Batteries@ in your source files to allow referring to @BatFoo@ as just @Foo@.  This also integrates BatList and all other stdlib-extensions into the standard module names.
-# Compile with @ocamlbuild foo.byte@ where @foo@ is the name of your main module.
+2. Tell `ocamlbuild` to use batteries through a `_tags` file:
+    `<*>: pkg_batteries,pkg_threads`
+3. Use `open Batteries` in your source files to allow referring to `BatFoo` as just `Foo`.  This also integrates BatList and all other stdlib-extensions into the standard module names.
+4. Compile with `ocamlbuild foo.byte` where `foo` is the name of your main module.
+
+##OMake
 
 If you're already using OMake, add the following to your OMakefile:
-@OCAMLPACKS[] += batteries@
-@OCAMLFLAGS += -thread@
-
-And if your project is really simple(one file), you can use findlib directly:
-@ocamlfind ocamlc -thread -package batteries -linkpkg foo.ml -o foo@
+`OCAMLPACKS[] += batteries`
+`OCAMLFLAGS += -thread`
