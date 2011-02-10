@@ -1,4 +1,4 @@
-h2. Installing from packages
+## Installing from packages
 
 Batteries is packaged in several distributions and package systems (some may have older packages):
 
@@ -9,33 +9,38 @@ Batteries is packaged in several distributions and package systems (some may hav
 * Gentoo via "this overlay":http://github.com/Zert/zert-portage/raw/master/layman-list.xml ("announcement":http://tech.groups.yahoo.com/group/ocaml_beginners/message/12064)
 * "Arch":http://aur.archlinux.org/packages.php?ID=21560
 
-h2. Installing from source
+## Installing from source
 
 Batteries can be installed from source by downloading and unpacking the tarball (or cloning the Git repository) and running the following commands with GNU Make:
 
-<pre>
+```bash
 $ make
 $ make test
 $ make install
-</pre>
+```
 
 Optionally:
 
-<pre>
+```bash
 $ make install-doc
-</pre>
+```
 
 The following variables can be used to control Make's behavior:
 
-<dl>
-<dt><var>BATTERIES_NATIVE_SHLIB</dt>
-<dd>Set this to <tt>no</tt> to disable building dynamically-loadable native code modules for Batteries.</dd>
-<dt><var>BATTERIES_NATIVE</var></dt>
-<dd>Set both this and <var>BATTERIES_NATIVE_SHLIB</var> to <tt>no</tt> to disable all native code compilation.</dd>
-<dt><var>DOCROOT</var></dt>
-<dd>Specifies the location for installing documentation.  Defaults to <tt>/usr/share/doc/ocaml-batteries</tt>.</dd>
-<dt><var>BROWSER_COMMAND</var></dt>
-<dd>Specifies the default command for invoking a web browser for help in the Batteries toplevel enhancements.  Defaults to <tt>x-www-browser %s</tt>.</dd>
-</dl>
+* `BATTERIES_NATIVE_SHLIB`
 
-The modules are installed to <tt>ocamlfind</tt>'s default installation directory.  Consult the OCamlFind documentation for how to control this via environment variables.
+  Set this to `no` to disable building dynamically-loadable native code modules for Batteries.
+
+* `BATTERIES_NATIVE`
+
+Set this to `no` to disable all native code compilation.  This disables dynamically loaded native code modules as well.
+
+* `DOCROOT`
+
+Specifies the location for installing documentation.  Defaults to `/usr/share/doc/ocaml-batteries`.
+
+* `BROWSER_COMMAND`
+
+Specifies the default command for invoking a web browser for help in the Batteries toplevel enhancements.  Defaults to `x-www-browser %s`.
+
+The modules are installed to `ocamlfind`'s default installation directory.  Consult the OCamlFind documentation for how to control this via environment variables.
