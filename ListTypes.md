@@ -11,6 +11,7 @@ match a with
   | 1::_ -> "Starts with 1"
   | _h::_t -> "Not empty"
 ```
+
 Lists are eagerly evaluated - when you map from one list to another, the result is immediately created as a whole.  
 `List.map (fun x -> x * 2) [1;2;3]` is immediately evaluated, the result list created in memory at once.  There is an issue with building lists from head to tail, as immutability generally requires the opposite construction order, but Batteries uses extlib's hacks to build the list in-order despite this restriction.  List has a very large library of functions.
 
