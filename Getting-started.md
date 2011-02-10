@@ -30,5 +30,7 @@ If you have a larger project, ocamlbuild and OMake both work well with batteries
 ##OMake
 
 If you're already using OMake, add the following to your OMakefile:
-`OCAMLPACKS[] += batteries`
-`OCAMLFLAGS += -thread`
+```
+OCAMLPACKS[] += batteries
+OCAMLFLAGS += -thread
+```
