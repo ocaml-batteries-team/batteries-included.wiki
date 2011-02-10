@@ -18,6 +18,12 @@ Lists are eagerly evaluated - when you map from one list to another, the result 
 ## Lazylist
 Like list, but lazy.  The tail of the list is kept within a lazy thunk and evaluated the first time it's needed.  After that, the returned value is kept for later use.  LazyList has a more minimal library of functions.
 
+.
+
+Lazy lists are similar to lists, with the exception that their contents are only computed whenever requested. This makes them particularly useful in contexts where streams of data are to be handled.
+
+Enumerations (as featured in module `Enum`) and lazy lists are quite similar in purpose. Lazy lists are slightly higher level, insofar as no cloning is required to get them to work, which makes them slightly more useful in contexts where backtracking is common. Enumerations, on the other hand, are closer to traditional stream processing, and require more low-level marking whenever backtracking is required, but may be faster and more memory-efficient when used properly. Either choice is recommended over OCaml's built-in `Stream`.
+
 ## Enum
 Lazy but mutable.  When you get an item out of an enum, it's no longer in the enum.  This means you can't read from an enum twice.  This also means that Enum matches the semantics of (non-file) IO channels well, that can be read from only once.
 
