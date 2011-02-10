@@ -2,7 +2,7 @@ Welcome to the batteries-included wiki!
 
 [[Installing Batteries]] documents how to install Batteries and [[Getting Started]] documents using it in your code. 
 
-There are a number of [[New APIs]] provided in Batteries, and sometimes it's confusing when to use each.  Primary of these re the [[ListTypes]] which are similar to OCaml's builtin list.  
+There are a number of [[New APIs]] provided in Batteries, and sometimes it's confusing when to use each.  Primary of these are the [[ListTypes]] which are similar to OCaml's builtin list.  
 
 Detailed "API documentation":http://github.com/ocaml-batteries-team/batteries-included/hdoc/ is available through github.
 
