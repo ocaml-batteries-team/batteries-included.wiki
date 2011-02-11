@@ -43,4 +43,4 @@ Basically you should use a sequence when you would prefer using a list or a lazy
 
 All functions returning a sequence operates in time and space O(1).
 
-Note that if you want a ``consumable sequence'', you should prefer using enumerations (from module `Enum`).
+Note that if you want a "consumable sequence", you should prefer using enumerations (from module `Enum`).
