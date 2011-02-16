@@ -1,6 +1,6 @@
 *Comparison Matrix*
 
-|Feature|Batteries|JS Core|CDK|
+|Feature|Batteries|JaneStreet Core|CDK|
 |Unicode Ropes| true | false | false |
 |BigString | false | true | false |
 |Random-Access list | false | false | true |
