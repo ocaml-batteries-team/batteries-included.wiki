@@ -1,7 +1,10 @@
 *Comparison Matrix*
 
 |Feature|Batteries|JaneStreet Core|CDK|
-|Unicode Ropes| true | false | false |
-|BigString | false | true | false |
-|Random-Access list | false | false | true |
+|Unicode Ropes      | Y |   |   |
+|generic IO         | Y | ? |   |
+|BigString          |   | Y |   |
+|Random-Access list |   |   | Y |
+| Enumerations      | Y |   |   |
+
 
