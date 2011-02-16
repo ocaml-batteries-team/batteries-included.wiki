@@ -4,6 +4,8 @@ Welcome to the batteries-included wiki!
 
 There are a number of [[New APIs]] provided in Batteries, and sometimes it's confusing when to use each.  Primary of these are the [[ListTypes]] which are similar to OCaml's builtin list.  
 
+A [[Comparison Matrix]] of Batteries Included and other stdlibs and extensions.
+
 Detailed "API documentation":http://github.com/ocaml-batteries-team/batteries-included/hdoc/ is available through github.
 
 Check out our [[RoadMap/Wishlist|RoadMap]] document to see some plans for future batteries.
