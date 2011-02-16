@@ -1,5 +1,7 @@
 *Comparison Matrix*
 
 |Feature|Batteries|JS Core|CDK|
-|Numbers|true|true|true|
+|Unicode Ropes| true | false | false |
+|BigString | false | true | false |
+|Random-Access list | false | false | true |
 
