@@ -1,0 +1,5 @@
+*Comparison Matrix*
+
+|Feature|Batteries|JS Core|CDK|
+|Numbers|true|true|true|
+
