@@ -1,7 +1,6 @@
 h2. For 2.0
 
-* remove cruft
-* audit libraries
+* Double check interfaces
 ** `BatPervasives` compatibility with existing `Pervasives` functions
 ** Sane interfaces
 ** Documented defaults
