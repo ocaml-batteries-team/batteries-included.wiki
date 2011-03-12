@@ -23,7 +23,7 @@ If/when the time comes that we need to cut releases to an old series while a new
 
 # Tests
 
-Batteries supports inline tests in code, which are automatically extracted and run by `make test`.  
+Batteries supports inline tests in code, which are automatically extracted and run by `make test`.  Automatically opened inside the tests are: `Batteries`, the module the test is in (i.e. `BatEnum`), and `OUnit`.
 
 Three kinds of tests are supported: Simple tests, Equality tests, Inline tests.
 
@@ -40,7 +40,8 @@ Example:
 
 ## Quickcheck Tests
 
-Batteries has a simple quickcheck module included for testing.  This module is available as `Q` inside quickcheck tests.  Quickcheck generators available include: `unit`, `bool`, `float`, `pos_float`, `neg_float`, `int`, `pos_int`, `small_int`, `neg_int`, `char`, `printable_char`, `numeral_char`, `string`, `printable_string`, `numeral_string`, `list`, `array`, `pair` and `triple`.  `[*_]string`, `list` and `array` have `foo_of_size` variants that take a size argument for the size of the structure.
+Batteries has a simple quickcheck module included for testing.  This module is available as `Q` inside quickcheck tests.  Also, `Q.(==>)` (implication: `a ==> b == if a then b else true`) is available as `==>` directly.
+Quickcheck generators available include: `unit`, `bool`, `float`, `pos_float`, `neg_float`, `int`, `pos_int`, `small_int`, `neg_int`, `char`, `printable_char`, `numeral_char`, `string`, `printable_string`, `numeral_string`, `list`, `array`, `pair` and `triple`.  `[*_]string`, `list` and `array` have `foo_of_size` variants that take a size argument for the size of the structure.
 
 Example:
 
