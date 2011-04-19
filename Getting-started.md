@@ -15,7 +15,7 @@ let () = main ()
 ```
 
 To compile this program, run `ocamlfind ocamlc -package batteries -linkpkg euler001.ml -o euler001`.  
-To use the syntax extensions included in batteries, run `ocamlfind ocamlc -package batteries.syntax -syntax camlp4o -linkpkg foo.ml -o foo`.
+To use the syntax extensions included in batteries, run `ocamlfind ocamlc -package batteries -package batteries.syntax -syntax camlp4o -linkpkg foo.ml -o foo`.
 
 If you have a larger project, ocamlbuild and OMake both work well with batteries.
 
