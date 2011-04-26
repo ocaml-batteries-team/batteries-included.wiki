@@ -41,3 +41,6 @@ General purpose Input/Output channels
 
 ## Misc
 
+###Return
+Same as http://ocaml.janestcapital.com/?q=node/91 but with slightly different names.
+
