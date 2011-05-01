@@ -1,9 +1,12 @@
 ##Introduction
-This page was dedicated to the module batEnum (Enum), which is widely used for two purposes: 
-1. as a bridge for different data structures to exchange data
-2. efficiently for most one-pass algorithms(there are more algorithms can be linearized than what you expect).  
-For powerfulness, It's no more powerful than LazyList, but runs faster, and for most times it's destructive, which means it does not cache he result. But it has a clone function to make the enum sequence clone able, which makes the two enums branch, (clone forces the enum to cache the result and also makes the implementation very tricky ). 
-To understand the page, the basic understanding of LazyList is required.
+This page was dedicated to the module `batEnum` (`enum`), which is widely used for two purposes: 
+
+1. as a bridge to convert from one data structure to another
+2. efficient implementation of most one-pass algorithms(more algorithms can be linearized than you might expect).  
+
+`Enum` is no more powerful than `LazyList`, but runs faster, and since it's destructive, it does not cache the result. In order to read from an `enum` multiple times, one can clone it, creating an independent copy that will produce the same values in the same order.  
+
+To understand this page, a basic understanding of LazyList is assumed.
 
 ##The fundamental stuff
 
