@@ -342,4 +342,16 @@ let rec append ta tb =
  t
 ```
 ## Examples               
+To be added
+## Others
+Just for notes (to be added)
+1. the printer for enum is unnecessary on the toplevel (battop.ml)
+2. Seq.fold and Enum.fold signature does not correspond
+3. Some useful functions missed : concat_map
+4. slazy (a bug? fast should be false?)
+5. batCharParser, batParserCo unusable, error message lacked
+6. Stream syntax extension for Enum?
+7. polymorphic heap (this is necessary even though it is unsafe)
+8. double-linked list (it is strange that it does not even support zero element list, should support)
+9. a generic tree data structure is missing 
 
