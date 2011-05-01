@@ -167,7 +167,7 @@ use a state next_called = ref false to record.
 its t.next is tricky, when you invoke t.next 
 it will modify t.next,count,clone, 
 this is quite common if you get used to it.
-Some bug happend
+
 *)
 let push t e = 
   let rec make t = 
@@ -182,15 +182,94 @@ let push t e =
                 if !next_called then n else n+1);
             (* in fact, next_called is always false, otherwise this function
                is changed,
-               some bugs
+              here people may worry if fcount is destructive, which means
+              it can modify the fields of t, then t.count will be changed,
+              but we replace t.next with the old t.next. However, here we 
+              wouldn't get a bug, since when fcount is destructive, it 
+              modifies all the fields, the next field is also changed, so
+              don't worry. But we may introduce some bugs via make???
+              the batList.enum, its count is not destructive, since it does 
+              not modify the count function, just modify the state of the 
+              closure
             *)
            t.clone <- (fun () -> 
                 let tc = fclone () in 
                 if not !next_called then make tc;
                 tc);
+             (*here the fclone may be destructive, however, when it's
+               destructive, it updates all the fields, the definition of 
+               from, etc *)
     in make t 
 
 
+peek : 'a t -> 'a option
+(*time: o(1), based on get, push *)
+
+take : int -> 'a t -> 'a t 
+(*time: o(n), I recommend to change this function,
+first, it's not efficient, it takes the first n elements (<=n when it has no
+more than n elements, still successful), and cache it in a list. but the count
+for the new list is re-calculated, we can improve to reduce the unnecessary calculation.
+Second, in most cases we hope the take function is lazy, I suggest renaming
+take to take_strict, and use the next function take_lazy
+*)
+take_lazy : int -> 'a t -> 'a t 
+(*time: o(1). my customized function *)
+let take_lazy n t =
+  let m = ref n in 
+  let next () = if !m > 0 then begin 
+    decr m;
+    match get t with Some v -> v |None -> raise No_more_elements
+  end else 
+      raise No_more_elements in 
+  from next ;;
+(*there is another commented version take in the source code, however its clone is o(n), I recommended to use from, first to reduce the complexity, second, the fast count is indeed unnecessary and wrong, since we may have less
+than n elements, right? *)
+
+junk : 'a t -> unit
+(*time:o(1) trivial*)
+is_empty : 'a t -> bool
+(*based on the assumption, if t.fast then t.count should be o(1) *)
+count,fast_count,clone
+(*trivial*)
+iter : 'a t -> ('a -> unit) -> unit 
+(*o(n) loop t.next , destructive *)
+iteri (*trivial*)
+iter2 : ('a ->'b -> 'c ) -> 'a t -> 'b t -> unit
+(*
+time: o(min(m,n)) ; be careful when get the element is not pure.
+if the first enum is used up first, then the short is chosen,
+  otherwise, the second is shorter, we should push one element of 
+  the first element back.
+based on push 
+*)
+iter2i (*trivial*)
+fold,reduce,sum  (*time: o(n) trivial*)
+exists,for_all 
+(*time : o(n/2), be careful, it will destruct the enum until unnecessary, 
+so the side effect is hard to predict. you may make use of it, or bitten by it
+*)
+scanl: ('a -> 'b -> 'a ) -> 'a -> 'b t -> 'a t 
+(* time: o(1), based on from, push .
+let y = scanl f init x
+be careful, x and y is related, when you enumerate x, it will have an effect on y. This is all caused by lazy evaluation in the impure world.
+*)
+scan (*trivial, see scanl*)
+foldi (*trivial, see fold *)
+fold2 (*trivial, see fold + iter2  based on push*)
+fold2i (*trivial, see fold2,+iteri *)
+map : 'a t -> ('a -> 'b) -> 'b t 
+(*time o(1)
+let ys = map xs f 
+lazy, so xs and ys are related see scanl.
+*)
+let rec map f t = 
+  {count = t.count; next = (fun () -> f(t.next ())); 
+   clone = (fun () -> map f (t.clone ()));
+   fast = t.fast ;}
+(* let ys = map xs f 
+ys.count is not destructive, since xs.count dose not update ys
+*)
 ```
 how about add a flag to indicate which kind data structure is used to cache
 the result                  
