@@ -25,16 +25,27 @@ of_enum, enum : 'a Enum.t -> 'a Enum.t
 
 make : 
 next:(unit -> 'a) -> count:(unit-> int)-> clone:(unit -> 'a t)-> 'a t
-(*time: O(1), Trivial, just fill the field of 'a t, fast default to true, an auxiliary function *)
+(*time: O(1), Trivial, just fill the field of 'a t, fast default to true,
+ an auxiliary function *)
 
 force : 'a t -> unit 
-(*time: O(n), Important, cache the enumeration to a strict list, if the list is very long, then probably the memory will be used up. However, after you force a list, the clone, count, next, operations is very cheap, since they already has the whole list in the memory *)
+(*time: O(n), Important, cache the enumeration to a strict list, if the list
+is very long, then probably the memory will be used up. However, after you
+force a list, the clone, count, next, operations is very cheap, since they
+already has the whole list in the memory.
+if no clone is operated on this enum later, and you enumerate the list again, 
+the memory will be reclaimed. Otherwise when clone is invoked after force, you
+may be careful to avoid memory leak, this is also quite common in Haskell
+*)
 type 'a _mut_list = {hd :'a ; mutable tl : 'a _mut_list}
 (*This type is mainly for generating a list from head to tail without recursion, and for one pass, it uses compiler trick *)
 let force t = 
   let rec clone enum count = 
       (*here the enum is 'a list ref, count is of type int 
-       clone is a function clone the state of 'a list ref content, and               its length is known,  since it already has the whole list, this function is O(1), and did not allocate space any more, and fast is true. its clone field is also easy to define.
+       clone is a function clone the state of 'a list ref content, and               
+      its length is known,  since it already has the whole list, this function
+  is O(1), and did not allocate space any more, and fast is true. its clone
+      field is also easy to define.
       *)
      let enum = ref !enum and count = ref !count in 
      {
