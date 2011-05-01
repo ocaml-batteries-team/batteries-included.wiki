@@ -14,13 +14,15 @@ mutable next : unit -> 'a;
 mutable clone : unit -> 'a t; 
 mutable fast : bool;
 }
-``` 
+```
+
 the field fast indicates whether the count can be done in O(1) time.
 that all the fields are mutable is important, since they may all be changed, we will see later. when you invoke the count function, it may enumerate the whole list, but the current position in the list is kept.
 the field clone is to make a clone object, the object and the clone will not
 interfere with each other if the computation is pure. (a little like 'a Lazy.t)
 
 ## Basic Functions (from basic to high level)
+
 ```ocaml
 of_enum, enum : 'a Enum.t -> 'a Enum.t 
 (*time: O(1), Trivial, provided for a uniform interface *)
@@ -103,15 +105,20 @@ If we adopt his way, the clone will be O(n), and will cache the
 whole list.
 (for internal
 The other way is to make use of the lazy list. when we invoke the clone,
-we use LazyList.from to build a lazy list (*this is trivial*), and LazyList.enum to hold the state. (the state consists of 'a LazyList.t ref).
-LazyList.enum's next field is eval one step, and mutate the state, its count is (fun () -> force e; e.count ()), its fast field is false, its clone is just sharing the reference. 
-(A bug here? batEnum use MicroLazyList.enum, its count is (fun () -> force e; e.count ()); then it will build a new list unnecessary. for example, if we 
+we use LazyList.from to build a lazy list (*this is trivial*), and 
+LazyList.enum to hold the state. (the state consists of 'a LazyList.t ref).
+LazyList.enum's next field is eval one step, and mutate the state, its count 
+is (fun () -> force e; e.count ()), its fast field is false, its clone is just 
+sharing the reference. 
+(A bug here? batEnum use MicroLazyList.enum, its count is (fun () -> force e; 
+e.count ()); then it will build a new list unnecessary. for example, if we 
 have a, and let b = clone a; later invoke a.count, then b and a will hold two
 list, this is quite unnecessary. I recommend to use batLazyList.enum
 )
 To conclude, the clone is o(1), but it change the record totally, fill the 
 state with a LazyList.t ref.
-The order of clone, count matters, when you count first you cache the whole list at once, and clone is cheap.
+The order of clone, count matters, when you count first you cache the whole 
+list at once, and clone is cheap.
 when you clone first, its state is kept via a lazy list's reference. 
 I recommend to modify MicroLazyList.enum to make it pure when count invoked.
 *)
@@ -146,9 +153,12 @@ from2 : (unit -> 'a) -> (unit -> 'a t) -> 'a t
   This is the same as from, except that it provide a chance to customize the 
   clone function, it is useful, we will see it later
 *)
+
 ```                                          
 
 ## High level function (based on previous functions)
+
+
 ```ocaml
 init : int -> (int -> 'a) -> 'a t
 (*time : o(1), based on from, fast is true, count is kept as a state, people from Haskell 
@@ -331,6 +341,5 @@ let rec append ta tb =
                  t.next ());
  t
 ```
-how about add a flag to indicate which kind data structure is used to cache
-the result                  
+## Examples               
 
