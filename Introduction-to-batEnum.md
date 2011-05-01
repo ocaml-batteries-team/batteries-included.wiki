@@ -20,7 +20,7 @@ that all the fields are mutable is important, since they may all be changed, we 
 the field clone is to make a clone object, the object and the clone will not
 interfere with each other if the computation is pure. (a little like 'a Lazy.t)
 
-### Basic Functions (from basic to high level)
+## Basic Functions (from basic to high level)
 ```ocaml
 of_enum, enum : 'a Enum.t -> 'a Enum.t 
 (*time: O(1), Trivial, provided for a uniform interface *)
@@ -261,6 +261,8 @@ fold2i (*trivial, see fold2,+iteri *)
 map : 'a t -> ('a -> 'b) -> 'b t 
 (*time o(1)
 let ys = map xs f 
+(/@) = map (left associate)
+(@/) = flip map (right associate)
 lazy, so xs and ys are related see scanl.
 *)
 let rec map f t = 
@@ -268,8 +270,66 @@ let rec map f t =
    clone = (fun () -> map f (t.clone ()));
    fast = t.fast ;}
 (* let ys = map xs f 
-ys.count is not destructive, since xs.count dose not update ys
+ys.count is not destructive, since xs.count dose not update ys, which means
+ys.count will not call ys.next.
+let zs = xs /@ f /@ g
+you will see zs.count is the same as g.count. This is quite like Haskell, if
+you call length, it will not evaluate the inner block. It's also the same that it's quite subtle to argue the time complexity.
+we can not use from next here, since the count is customized, and the clone
+, fast is also customized. So we clone ys will cause xs also to be cloned.
+could any one explain the benefit??
+another counter example:
+let xs = range 1 ~until:20 /@ (fun x -> printf "%d\n" x; 2 * x)
+let ys = clone xs 
+junk xs (*print 1 *)
+junk ys 
+(*print 1 the side effect is caused twice, most times this is not true *)
 *)
+
+find : ('a -> bool) -> 'a t (*see exists *)
+mapi : (see map)
+filter : ('a -> bool) -> 'a t -> 'a t 
+(* time : o(1) (//) = flip filter (left associate) 
+based on from2 
+let ys = xs // f 
+the same as before, could anyone explain why provided a customized clone 
+function?
+let xs = range 1 ~until:20 // (fun x -> printf "%d\n" x; x mod 2= 0)
+let ys = clone xs
+junk xs
+junk ys (*side effect appeared again *)
+what's the benefit over from next ?
+*)
+
+filter_map (*see filter*)
+append : 'a t -> 'a t -> 'a t
+(*time:o(1) *)
+let rec append ta tb = 
+   let t = { count = (fun () -> ta.count () + tb.count ());
+             next = _dummy;
+             clone = (fun () -> append (ta.clone ()) (tb.clone ());
+             (* here clone t will cause ta, tb to be cloned, however, since
+                append does not introduce side effects, it's ok.
+                another benefit here, if tb is a clone of tb they will
+                share the memory (*very good*)
+             *)
+             fast = ta.fast && tb.fast } in 
+  t.next <- (fun () -> 
+             try ta.next ()
+             with No_more_elements -> 
+                 t.next <- (fun () -> tb.next ());
+                 t.count <- (fun () -> tb.count ());
+                 (*add one indirection, since 
+                   let tc = append ta tb
+                   ... (*mutate tb , this is quite common
+                   when invoke t.count, it may mutate tb
+                   *)
+                   the update of tb should be reflected on tc 
+                  *)
+                 t.fast <- tb.fast ;
+                 (* a bug here ??? why not add an indirection *)
+                 t.next ());
+ t
 ```
 how about add a flag to indicate which kind data structure is used to cache
 the result                  
