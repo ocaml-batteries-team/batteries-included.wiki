@@ -17,6 +17,8 @@ mutable fast : bool;
 ``` 
 the field fast indicates whether the count can be done in O(1) time.
 that all the fields are mutable is important, since they may all be changed, we will see later. when you invoke the count function, it may enumerate the whole list, but the current position in the list is kept.
+the field clone is to make a clone object, the object and the clone will not
+interfere with each other if the computation is pure. (a little like 'a Lazy.t)
 
 ### Basic Functions (from basic to high level)
 ```ocaml
@@ -145,6 +147,51 @@ from2 : (unit -> 'a) -> (unit -> 'a t) -> 'a t
   clone function, it is useful, we will see it later
 *)
 ```                                          
+
+## High level function (based on previous functions)
+```ocaml
+init : int -> (int -> 'a) -> 'a t
+(*time : o(1), based on from, fast is true, count is kept as a state, people from Haskell 
+should notice that init n f, 
+init 4 (fun _ -> init 3 identity) and init 4 (const (init 3 identity))
+are quite different, since the block init 3 identity is a mutable, should not 
+be shared. This is also true for Array.init, etc.
+*)
+
+get : 'a t -> 'a option 
+(*time : o(1) trivial*)
+
+push : 'a t -> 'a -> unit 
+(*time : o(1). it add one element to the head 
+use a state next_called = ref false to record.
+its t.next is tricky, when you invoke t.next 
+it will modify t.next,count,clone, 
+this is quite common if you get used to it.
+Some bug happend
+*)
+let push t e = 
+  let rec make t = 
+     let (fnext,fcount,fclone,next_called) = (t.next,t.count,t.clone,ref false) in 
+     t.next <- (fun () -> 
+           t.next <- (fun () -> next_called := true;
+                      t.next <- fnext ;
+                      t.count <- fcount;
+                      t.clone <- fclone; e);
+           t.count <- (fun () -> 
+                let n = fcount () in 
+                if !next_called then n else n+1);
+            (* in fact, next_called is always false, otherwise this function
+               is changed,
+               some bugs
+            *)
+           t.clone <- (fun () -> 
+                let tc = fclone () in 
+                if not !next_called then make tc;
+                tc);
+    in make t 
+
+
+```
 how about add a flag to indicate which kind data structure is used to cache
 the result                  
 
