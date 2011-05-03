@@ -41,3 +41,43 @@ OCAMLFLAGS += -thread
 ## Toplevel
 
 To load batteries included in your toplevel, copy the `ocamlinit` file from the batteries source tree to `~/.ocamlinit` and it will auto-load ocamlfind and the syntax extensions.  You should see a graphical banner indicating that batteries is loaded.
+
+## ocamlscript
+
+To use Batteries with [[ocamlscript|http://martin.jambon.free.fr/ocamlscript.html]], you only need to include the appropriate findlib package(s).
+
+```ocaml
+#!/usr/bin/env ocamlscript
+
+(* Compile and link with Batteries *)
+Ocaml.packs := ["batteries"];;
+--
+open Batteries_uni
+
+let () = print_endline "Hello world!"
+```
+
+Using syntax extensions is relatively straightforward:
+```ocaml
+#!/usr/bin/env ocamlscript
+
+Ocaml.packs := ["batteries"; "batteries.pa_string.syntax"];;
+--
+open Batteries_uni
+
+let () = Print.printf p"Hello!  Here's a list: %{int list}\n" [1; 2; 3]
+```
+
+Finally, bring in threaded Batteries and turn on debugging symbols for backtraces.  This example doesn't use threads, but shows how to write something with ocamlscript using threaded Batteries:
+```ocaml
+#!/usr/bin/env ocamlscript
+
+(* Extra compilation arguments required for threads and debugging symbols *)
+Common.extra_args := ["-thread"; "-g"];;
+Ocaml.packs := ["threads"; "batteries"];;
+--
+open Batteries
+
+(* Print a few integers *)
+let () = iter (fun x -> Printf.printf "%d\n" x) (1 -- 10)
+```
