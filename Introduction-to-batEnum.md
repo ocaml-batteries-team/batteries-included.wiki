@@ -9,6 +9,7 @@ destructive, it does not cache the result in most cases. In order to read from a
 
 To understand this page, a basic understanding of LazyList is assumed.
 
+PartI
 ##The fundamental stuff
 
 ```ocaml    
@@ -34,7 +35,7 @@ side effect will not be reproduced.)
 
 During the following notations, T stands for time complexity, P : Purpose,
 S : Suggestion, A: Attention, Tip: Tips. For simplicity, 'a t is the same as 
-'a Enum.t. 
+'a Enum.t. D: dependent on some functions
 
 ##Basic Functions (from basic to high level)
 
@@ -52,10 +53,17 @@ S: a bug:
   let b= LazyList.(Enum.range 1 |> of_enum|> enum );;
   b.fast is true (it uses make, and fast field is true)
  *)
-
+```
+```ocaml
 force : 'a t -> unit 
 (*T: O(n)
-  Tip: Cache the enumeration to a strict list, if the list is very long, then probably the memory will be used up. However, after you force a list, the clone, count, next, operations is very cheap, since they already has the whole list in the memory. If no clone is operated on this enum later, and you enumerate the list again, the memory will be reclaimed. Otherwise when clone is invoked after force, you may be careful to avoid memory leak, this is also quite common in Haskell
+  Tip: Cache the enumeration to a strict list, if the list is very long, then 
+probably the memory will be used up. However, after you force a list, the 
+clone, count, next, operations is very cheap, since they already has the whole 
+list in the memory. If no clone is operated on this enum later, and you 
+enumerate the list again, the memory will be reclaimed. Otherwise when clone 
+is invoked after force, you may be careful to avoid memory leak, this is also 
+quite common in Haskell
    A: force will change its all fields
 *)
 type 'a _mut_list = {hd :'a ; mutable tl : 'a _mut_list}
@@ -85,7 +93,11 @@ define.
       (* we will invoke the code later
          enum = {hd=t.next (); tl = _empty}
          loop !enum ;
-so this function will enumerate the t, and fill all the data in enum, then we use (Obj.magic enum) to force enum to a list.  If we did not use Obj.magic, we get the elements to from the front to  end, and will reverse it, more time consuming. This a trick to build a immutable list from front to end using Obj.magic*)
+so this function will enumerate the t, and fill all the data in enum, then we 
+use (Obj.magic enum) to force enum to a list.  If we did not use Obj.magic, we 
+get the elements to from the front to  end, and will reverse it, more time 
+consuming. This a trick to build a immutable list from front to end using 
+Obj.magic*)
       let x = {hd = t.next (); tl = _empty } in 
       incr count; 
       dst.tl <- x;
@@ -104,13 +116,16 @@ it changes all the fields of t *)
       t.next  <- tc.next;
       t.count <- tc.count;
       t.fast <- true
-
+```
+```ocaml
 empty : unit -> 'a t 
 (*T: o(1).
-  Tip: It is mutable, so its signature should be unit -> 'a t, not like functional empty, Set.empty : 'a Set.t
+  Tip: It is mutable, so its signature should be unit -> 'a t, not like 
+functional empty, Set.empty : 'a Set.t
   S: this makes me uncomfortable, the interface is inconsistent, how about 
 change its name to make_empty or other ways to make a uniform interface?? *)
-
+```
+```ocaml
 from : (unit -> 'a) -> 'a t 
 (*T: o(1)
   Tip: very important function in batEnum. 
@@ -137,10 +152,14 @@ For example, if we have an enum_a built from
 let enum_a = from f
 let enum_b = clone a 
 later invoke enum_a.count, since we cloned a, enum_a.count will force enum_a
-to evaluate all the elements and pushed it to 'a list. Whereas enum_b still hold the evaluated 'a LazyList.t ref. So enum_b and enum_a will hold two
-evaluated list, this is quite unnecessary. I recommend to use batLazyList.enum, change its count field *)
+to evaluate all the elements and pushed it to 'a list. Whereas enum_b still 
+hold the evaluated 'a LazyList.t ref. So enum_b and enum_a will hold two
+evaluated list, this is quite unnecessary. I recommend to use 
+batLazyList.enum, change its count field *)
 
-To conclude, the new generated enum's clone field is o(1), but when you clone  the num, it will change the record totally, fill the state with a LazyList.t ref.
+To conclude, the new generated enum's clone field is o(1), but when you clone  
+the num, it will change the record totally, fill the state with a LazyList.t 
+ref.
 
 The order of clone, count matters, when you count first you cache the whole 
 list at once, and clone is cheap.
@@ -161,50 +180,60 @@ let from f =
                 e.clone <- e'.clone;
                 e.count () <- (fun () -> force e ; e.count);
 (*
-Here we use MicroLazyList.enum (MicroLazyList.from f) to keep the state of the closure f, and use the result to replace the previous enum totally. 
+Here we use MicroLazyList.enum (MicroLazyList.from f) to keep the state of the 
+closure f, and use the result to replace the previous enum totally. 
 
 However,  e.count<- e'.count is wrong, since when e.count is invoked,
 it will force e', and will modify e' which will not be reflected on e, or else 
 we could add one indirection e.fast <- (fun () -> e'.fast ()).
 
-S: all make this bug is due to the fact that we use force in MicroLazyList.enum's count field, if we use batLazyList.enum's count then, the count is not destructive, the code will be more consistent. Here we can write e.count <- e'.count. 
-The only disadvantage is e.count will always  is for LazyList.enum the state is 'a LazyList.t ref, and the fast will always be false whether or not the list is totally calculated, but I think it does not matter.
+S: all make this bug is due to the fact that we use force in 
+MicroLazyList.enum's count field, if we use batLazyList.enum's count then, the 
+count is not destructive, the code will be more consistent. Here we can write 
+e.count <- e'.count. 
+The only disadvantage is e.count will always  is for LazyList.enum the state 
+is 'a LazyList.t ref, and the fast will always be false whether or not the 
+list is totally calculated, but I think it does not matter.
 *)
                 e.fast <- e'.fast ;
                 e.clone ());
   e
-
+```
+```ocaml
 from2 : (unit -> 'a) -> (unit -> 'a t) -> 'a t
-(*from2 provided next function, and clone function, fast is false, 
-  e.count <- (fun () -> force e ; e.count ())
-  This is the same as from, except that it provide a chance to customize the 
-  clone function, it is useful, we will see it later
+(*T: O(1).
+  Tip: fields next, clone are provided by the user
+fast is false, count <- (fun () -> force e ; e.count ())
+This is the same as from, except that it provide a chance to customize the 
+clone function, it is useful, we will see it later
 *)
+```
 
-```                                          
+Part II
 
-## High level function (based on previous functions)
+##High level function (based on previous functions)
 
 
 ```ocaml
 init : int -> (int -> 'a) -> 'a t
-(*time : o(1), based on from, fast is true, count is kept as a state, people from Haskell 
-should notice that init n f, 
-init 4 (fun _ -> init 3 identity) and init 4 (const (init 3 identity))
-are quite different, since the block init 3 identity is a mutable, should not 
-be shared. This is also true for Array.init, etc.
+(*T: o(1) 
+  D:from
+  Tip: fast is true, count is kept as a state, people from Haskell 
+should notice that init n f, init 4 (fun _ -> init 3 identity) and init 4 (const (init 3 identity)) are quite different, since the block init 3 identity is a mutable, should not be shared. This is also true for Array.init, etc.
 *)
-
+```
+```ocaml
 get : 'a t -> 'a option 
-(*time : o(1) trivial*)
-
+(*T: o(1) 
+  D: field next *)
+```
+```ocaml
 push : 'a t -> 'a -> unit 
-(*time : o(1). it add one element to the head 
+(*T: o(1). 
+  Tip: it add one element to the head 
 use a state next_called = ref false to record.
-its t.next is tricky, when you invoke t.next 
-it will modify t.next,count,clone, 
-this is quite common if you get used to it.
-
+its t.next is tricky and destructive, when you invoke t.next 
+it will modify t.next,count,clone, this is quite common and buggy
 *)
 let push t e = 
   let rec make t = 
@@ -217,33 +246,27 @@ let push t e =
            t.count <- (fun () -> 
                 let n = fcount () in 
                 if !next_called then n else n+1);
-            (* in fact, next_called is always false, otherwise this function
-               is changed,
-              here people may worry if fcount is destructive, which means
-              it can modify the fields of t, then t.count will be changed,
-              but we replace t.next with the old t.next. However, here we 
-              wouldn't get a bug, since when fcount is destructive, it 
-              modifies all the fields, the next field is also changed, so
-              don't worry. But we may introduce some bugs via make???
-              the batList.enum, its count is not destructive, since it does 
-              not modify the count function, just modify the state of the 
-              closure
-            *)
+            (* S: next_called is always false, otherwise this function
+               is changed, so remove it? 
+here people may worry if fcount is destructive, which means it can modify the fields of t, then t.count will be changed, but we replace t.next with the old t.next.  However, here we  wouldn't get a bug, since when fcount is destructive, it modifies all the fields, the next field is also changed, so
+don't worry. But we may introduce some bugs via make???
+The batList.enum, its count is not destructive, since it does  not modify the count function, just modify the state of the closure *)
            t.clone <- (fun () -> 
                 let tc = fclone () in 
                 if not !next_called then make tc;
                 tc);
              (*here the fclone may be destructive, however, when it's
-               destructive, it updates all the fields, the definition of 
-               from, etc *)
+destructive, it updates all the fields, the definition of from, etc *)
     in make t 
-
-
+```
+```ocaml
 peek : 'a t -> 'a option
-(*time: o(1), based on get, push *)
-
+(*T: o(1) 
+  D: get, push *)
+```
+```ocaml
 take : int -> 'a t -> 'a t 
-(*time: o(n), I recommend to change this function,
+(*T: o(n), I recommend to change this function,
 first, it's not efficient, it takes the first n elements (<=n when it has no
 more than n elements, still successful), and cache it in a list. but the count
 for the new list is re-calculated, we can improve to reduce the unnecessary calculation.
