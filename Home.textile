@@ -1,6 +1,6 @@
 Welcome to the batteries-included wiki!
 
-## Use Batteries
+h2. Use Batteries
 
 [[Installing Batteries]] documents how to install Batteries and [[Getting Started]] documents using it in your code. 
 
@@ -10,7 +10,7 @@ A [[Comparison Matrix]] of Batteries Included and other stdlibs and extensions.
 
 Detailed "API documentation":http://github.com/ocaml-batteries-team/batteries-included/hdoc/ is available through github.
 
-## Develop Batteries
+h2. Develop Batteries
 
 Check out our [[RoadMap/Wishlist|RoadMap]] document to see some plans for future batteries.
 
