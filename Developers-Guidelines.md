@@ -9,7 +9,7 @@ Faster is usually preferred over simpler, although faster and wrong loses.
 Writing tests is encouraged.  Writing failing test for other people's code is extra encouraged.
 
 # Git Branches
-`master` is where day-to-day development goes.
+`master` is where day-to-day development goes.  Backwards incompatible changes should not be done here.  Backwards incompatible commits need to be applied to the next major release.  As such, they should be applied in the `v2` (or `v3`, etc.) branch.  This branch pulls from `master` from time to time.
 
 `release` is where public releases go.  Tag all releases with their version, like `v1.2.2`.
 
