@@ -1,5 +1,7 @@
 Welcome to the batteries-included wiki!
 
+## Use Batteries
+
 [[Installing Batteries]] documents how to install Batteries and [[Getting Started]] documents using it in your code. 
 
 There are a number of [[New APIs]] provided in Batteries, and sometimes it's confusing when to use each.  Primary of these are the [[ListTypes]] which are similar to OCaml's builtin list.  
@@ -8,6 +10,10 @@ A [[Comparison Matrix]] of Batteries Included and other stdlibs and extensions.
 
 Detailed "API documentation":http://github.com/ocaml-batteries-team/batteries-included/hdoc/ is available through github.
 
+## Develop Batteries
+
 Check out our [[RoadMap/Wishlist|RoadMap]] document to see some plans for future batteries.
 
 [[Developers guidelines]] explain how we're trying to use Git to keep our project organized.
+
+[["Junior-tasks"-for-batteries]] are available for those who want to contribute but don't know what to do.
