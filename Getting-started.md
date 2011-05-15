@@ -2,13 +2,12 @@ A trivial project using batteries:
 
 ```ocaml
 (* euler001.ml *)
-open Batteries_uni
-open Enum
+open Batteries_uni (* Non-threaded version *)
 
 let main () =
-  (1--999) 
-  |> filter (fun i -> i mod 3 = 0 or i mod 5 = 0)
-  |> reduce (+)
+  (1--999) (* the enum that counts from 1 to 999 *)
+  |> Enum.filter (fun i -> i mod 3 = 0 or i mod 5 = 0)
+  |> Enum.reduce (+) (* add all remaining values together *)
   |> Int.print stdout
 
 let () = main ()
@@ -16,6 +15,8 @@ let () = main ()
 
 To compile this program, run `ocamlfind ocamlc -package batteries -linkpkg euler001.ml -o euler001`.  
 To use the syntax extensions included in batteries, run `ocamlfind ocamlc -package batteries -package batteries.syntax -syntax camlp4o -linkpkg foo.ml -o foo`.
+
+This project opens `Batteries_uni` because it doesn't use threads.
 
 If you have a larger project, ocamlbuild and OMake both work well with batteries.
 
