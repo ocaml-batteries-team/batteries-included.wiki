@@ -12,8 +12,6 @@ Detailed "API documentation":http://github.com/ocaml-batteries-team/batteries-in
 
 h2. Develop Batteries
 
-Check out our [[RoadMap/Wishlist|RoadMap]] document to see some plans for future batteries.
-
-[[Developers guidelines]] explain how we're trying to use Git to keep our project organized.
+[[Developers guidelines]] explain the basis of our Git workflow, and the use of our inline test tool.
 
 [["Junior-tasks"-for-batteries]] are available for those who want to contribute but don't know what to do.
