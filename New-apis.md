@@ -44,3 +44,12 @@ General purpose Input/Output channels
 ###Return
 Same as http://ocaml.janestcapital.com/?q=node/91 but with slightly different names.
 
+### Printing Functions
+
+Data structure modules provide a `print` function that can be used with `Printf.printf` like this:
+
+    Printf.printf "Int is: %a" Int.print 5
+
+This is pretty boring, until you realize that polymorphic containers' `print` functions are composable:
+
+    Printf.printf "Pair: %a, List:%a\n" (Pair.print String.print Float.print) ("abc",3.14) (List.print Int.print) [3;4;5]
