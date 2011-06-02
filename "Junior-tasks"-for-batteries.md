@@ -25,7 +25,7 @@ Both lists are hosted by [OcamlCore][].
 
 ### Option
 
-The `Option` module miss comparison and equality functions.
+The `Option` module misses an equality function.
 
 Some pointers: [BatOption.ml][], [BatOption.mli][].
 
