@@ -29,7 +29,7 @@ Ocamlbuild comes with support for findlib since 3.12.0.  There may be bugs in it
     `<*>: package(batteries), thread`
 2. Use `open Batteries_uni` in your source files to allow referring to `BatFoo` as just `Foo`.  This also integrates BatList and all other stdlib-extensions into the standard module names.
 3. Compile with `ocamlbuild -use-ocamlfind foo.byte` where `foo.ml` is the name of your main module file.
-4. To use syntax extensions, add `package(batteries.syntax), syntax(camlp4o)` to your `_tags` file.
+4. To use Batteries' [[Syntax Extensions]], add `package(batteries.syntax), syntax(camlp4o)` to your `_tags` file.
 
 ###OCaml 3.10 to 3.11
 1. Use a findlib-enabled "myocamlbuild.ml":https://github.com/ocaml-batteries-team/batteries-included/blob/master/examples/benchmark/myocamlbuild.ml
@@ -38,7 +38,7 @@ Ocamlbuild comes with support for findlib since 3.12.0.  There may be bugs in it
     `<*>: pkg_batteries,pkg_threads`
 3. Use `open Batteries` in your source files to allow referring to `BatFoo` as just `Foo`.  This also integrates BatList and all other stdlib-extensions into the standard module names.
 4. Compile with `ocamlbuild foo.byte` where `foo` is the name of your main module.
-5. To use syntax extensions, add `pkg_batteries.syntax, syntax_camlp4o` to your `_tags` file.
+5. To use Batteries' [[Syntax Extensions]], add `pkg_batteries.syntax, syntax_camlp4o` to your `_tags` file.
 
 ##OMake
 
