@@ -59,6 +59,7 @@ let () = print_endline "Hello world!"
 ```
 
 Using syntax extensions is relatively straightforward:
+
 ```ocaml
 #!/usr/bin/env ocamlscript
 
@@ -70,6 +71,7 @@ let () = Print.printf p"Hello!  Here's a list: %{int list}\n" [1; 2; 3]
 ```
 
 Finally, bring in threaded Batteries and turn on debugging symbols for backtraces.  This example doesn't use threads, but shows how to write something with ocamlscript using threaded Batteries:
+
 ```ocaml
 #!/usr/bin/env ocamlscript
 
