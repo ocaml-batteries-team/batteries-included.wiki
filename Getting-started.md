@@ -26,7 +26,7 @@ If you have a larger project, ocamlbuild and OMake both work well with batteries
 Ocamlbuild comes with support for findlib since 3.12.0.  There may be bugs in its handling of threads in 3.12.0, so we recommend 3.12.1 if you are going to follow these instructions.  The 3.10-3.11 instructions will work under 3.12.0 as well.
 
 1. Tell `ocamlbuild` to use batteries through a `_tags` file:
-    `<*>: package(batteries), predicate(mt)`
+    `<*>: package(batteries), thread`
 2. Use `open Batteries_uni` in your source files to allow referring to `BatFoo` as just `Foo`.  This also integrates BatList and all other stdlib-extensions into the standard module names.
 3. Compile with `ocamlbuild -use-ocamlfind foo.byte` where `foo.ml` is the name of your main module file.
 4. To use syntax extensions, add `package(batteries.syntax), syntax(camlp4o)` to your `_tags` file.
