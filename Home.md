@@ -8,7 +8,7 @@ There are a number of [[New APIs]] provided in Batteries, and sometimes it's con
 
 A [[Comparison Matrix]] of Batteries Included and other stdlibs and extensions.
 
-Detailed "API documentation":http://github.com/ocaml-batteries-team/batteries-included/hdoc/ is available through github.
+Detailed "API documentation":http://ocaml-batteries-team.github.com/batteries-included/hdoc/index.html is available through github.
 
 h2. Develop Batteries
 
