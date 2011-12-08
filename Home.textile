@@ -1,6 +1,6 @@
 Welcome to the batteries-included wiki!
 
-h2. Use Batteries
+h2. Using Batteries
 
 [[Installing Batteries]] documents how to install Batteries and [[Getting Started]] documents using it in your code. 
 
