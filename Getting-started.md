@@ -2,7 +2,7 @@ A trivial project using batteries:
 
 ```ocaml
 (* euler001.ml *)
-open Batteries_uni (* Non-threaded version *)
+open Batteries
 
 let main () =
   (1--999) (* the enum that counts from 1 to 999 *)
