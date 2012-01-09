@@ -33,7 +33,10 @@ If/when the time comes that we need to cut releases to an old series while a new
 
 Batteries supports inline tests in code, which are automatically extracted and run by `make test`.  Automatically opened inside the tests are: `Batteries`, the module the test is in (i.e. `BatEnum`), and `OUnit`.
 
-Three kinds of tests are supported: Simple tests, Equality tests, Inline tests.
+Three kinds of inline tests are supported: Simple tests, Random tests, Block inline tests.
+
+For more delicate tests, for example if you want to provide functors testing different implementations of a same interface, you can write full tests, using the `OUnit` unit testing library, in the [testsuite/](https://github.com/ocaml-batteries-team/batteries-included/tree/master/testsuite) source directory. See [testsuite/test_map.ml](https://github.com/ocaml-batteries-team/batteries-included/blob/master/testsuite/test_map.ml) for example.  
+For performance tests, you can write benchmarks in the [benchsuite/](https://github.com/ocaml-batteries-team/batteries-included/tree/master/benchsuite) source directory. See [benchsuite/deque.ml](https://github.com/ocaml-batteries-team/batteries-included/blob/master/benchsuite/deque.ml) for example.
 
 ## Simple Tests
 
@@ -46,9 +49,9 @@ Example:
        List.enum [1;2;3;5;6;7;9;10;4;5] |> Enum.group (fun x -> x mod 2) |> List.of_enum |> List.map List.of_enum = '[[1];[2];[3;5];[6];[7;9];[10;4];[5]]
      **)
 
-## Quickcheck Tests
+## Random Tests
 
-Batteries has a simple quickcheck module included for testing.  This module is available as `Q` inside quickcheck tests.  Also, `Q.(==>)` (implication: `a ==> b == if a then b else true`) is available as `==>` directly.
+Batteries has a simple quickcheck-like library included for testing. This module is available as `Q` inside quickcheck tests.  Also, `Q.(==>)` (implication: `a ==> b == if a then b else true`) is available as `==>` directly.
 Quickcheck generators available include: `unit`, `bool`, `float`, `pos_float`, `neg_float`, `int`, `pos_int`, `small_int`, `neg_int`, `char`, `printable_char`, `numeral_char`, `string`, `printable_string`, `numeral_string`, `list`, `array`, `pair` and `triple`.  `[*_]string`, `list` and `array` have `foo_of_size` variants that take a size argument for the size of the structure.
 
 Example:
@@ -63,7 +66,7 @@ Example:
        (Q.pair Q.int Q.int) (fun (a,b) -> let slow_mul a b = if b = 0 then 0 else if (abs a) > max_int / (abs b) then raise BatNumber.Overflow else a*b in Pervasives.(=) (Result.catch (Safe_int.mul a) b) (Result.catch (slow_mul a) b))
      **)
 
-## Inline Tests
+## Block inline Tests
 
 These are simply named blocks of code that are inlined into the test module as a test function.  These start with `(*** test_name` and end `**)`, both on their own lines.
 
