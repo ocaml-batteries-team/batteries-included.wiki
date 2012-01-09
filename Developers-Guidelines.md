@@ -1,12 +1,20 @@
 # Developers Guidelines
 
+# Include tests in your patches
+
+**Writing tests is mandatory**. If you add or modify a Batteries feature, your patch *must* come with tests on the affected functions. We will *not* accept patches that don't come with the relevant tests. If you are doing performance optimizations, the patch must come with benchmarks measuring the performance changes.
+
+Adding new tests to existing, untested or not-completely-tested functions is encouraged. Writing failing test for other people's code is extra encouraged.
+
+Your tests should especially cover edge cases (empty list, argument 0...) and error cases, checking that the error returned is as specified.
+
+See below for a quick description of our in-code testing methods. Looking at existing tested code will give you reasonable examples -- that you are welcome to improve.
+
 # Code style
 
 Use comments liberally.
 
 Faster is usually preferred over simpler, although faster and wrong loses.
-
-Writing tests is encouraged.  Writing failing test for other people's code is extra encouraged.
 
 # Git Branches
 `master` is where day-to-day development goes.  Backwards incompatible changes should not be done here.  Backwards incompatible commits need to be applied to the next major release.  As such, they should be applied in the `v2` (or `v3`, etc.) branch.  This branch pulls from `master` from time to time.
