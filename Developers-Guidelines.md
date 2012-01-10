@@ -16,6 +16,10 @@ Use comments liberally.
 
 Faster is usually preferred over simpler, although faster and wrong loses.
 
+Use labeled parameters liberally.  `~f` for functions, `~x0` for folding initialization values (what other common labels?)
+
+When reasonable, give the main data structure in a consistent argument location (always first argument, always last argument)
+
 # Git Branches
 `master` is where day-to-day development goes.  Backwards incompatible changes should not be done here.  Backwards incompatible commits need to be applied to the next major release.  As such, they should be applied in the `v2` (or `v3`, etc.) branch.  This branch pulls from `master` from time to time.
 
