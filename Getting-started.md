@@ -2,7 +2,7 @@ A trivial project using batteries:
 
 ```ocaml
 (* euler001.ml *)
-open Batteries
+open Batteries_uni
 
 let main () =
   (1--999) (* the enum that counts from 1 to 999 *)
@@ -16,7 +16,7 @@ let () = main ()
 To compile this program, run `ocamlfind ocamlc -package batteries -linkpkg euler001.ml -o euler001`.  
 To use the syntax extensions included in batteries, run `ocamlfind ocamlc -package batteries -package batteries.syntax -syntax camlp4o -linkpkg foo.ml -o foo`.
 
-This project opens `Batteries_uni` because it doesn't use threads.
+This project opens `Batteries_uni` because it doesn't use threads.  Version 2 of batteries replaces this with `open Batteries` for all projects, and adds `open BatteriesThreads` for projects that use threads.
 
 If you have a larger project, ocamlbuild and OMake both work well with batteries.
 
