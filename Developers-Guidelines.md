@@ -41,3 +41,6 @@ This inline unit test system is called *qtest*, and has [comprehensive documenta
 
 For more delicate tests, for example if you want to provide functors testing different implementations of a same interface, you can write full tests, using the `OUnit` unit testing library, in the [testsuite/](https://github.com/ocaml-batteries-team/batteries-included/tree/master/testsuite) source directory. See [testsuite/test_map.ml](https://github.com/ocaml-batteries-team/batteries-included/blob/master/testsuite/test_map.ml) for example.  
 For performance tests, you can write benchmarks in the [benchsuite/](https://github.com/ocaml-batteries-team/batteries-included/tree/master/benchsuite) source directory. See [benchsuite/deque.ml](https://github.com/ocaml-batteries-team/batteries-included/blob/master/benchsuite/deque.ml) for example.
+
+You can see the coverage of the tests by running `make coverage`, and browsing coverage/index.html.   
+In addition, the coverage of the `master` branch is available at http://batteries.forge.ocamlcore.org/coverage/.
