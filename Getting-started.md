@@ -16,9 +16,17 @@ let () = main ()
 To compile this program, run `ocamlfind ocamlc -package batteries -linkpkg euler001.ml -o euler001`.  
 To use the syntax extensions included in batteries, run `ocamlfind ocamlc -package batteries -package batteries.syntax -syntax camlp4o -linkpkg foo.ml -o foo`.
 
-This project opens `Batteries_uni` because it doesn't use threads.  Version 2 of batteries replaces this with `open Batteries` for all projects, and adds `open BatteriesThreads` for projects that use threads.
-
 If you have a larger project, ocamlbuild and OMake both work well with batteries.
+
+## Warning about 'open'
+
+Batteries 1.x has two main modules: `Batteries_uni` for compiling without threads and `Batteries` for compiling with threads.  Since compiling without threads is the default, you may get the error 
+
+    Unknown module 'Batteries'
+
+There are two fixes for this.  One is to turn on threads, the other is to open `Batteries_uni` instead of `Batteries`.
+
+Batteries 2.x changes this model so that all modules that require threads are in `BatteriesThreads`, so that `open Batteries` is valid no matter how you compile.
 
 ##Ocamlbuild
 
