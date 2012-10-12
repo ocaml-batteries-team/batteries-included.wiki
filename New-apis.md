@@ -29,7 +29,7 @@ Everything converts to and from an Enum, an efficient enumeration type.
 
 Instead of a `for` loop with body `f:int -> unit`, one can write `(1--n) |> iter f`.  
 
-
+To convert between a `List` and a `Set`, write `List.enum lst |> Set.of_enum`.
 
 ## IO
 General purpose Input/Output channels
