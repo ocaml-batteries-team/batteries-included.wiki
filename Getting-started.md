@@ -34,7 +34,7 @@ Ocamlbuild comes with support for findlib since 3.12.0.  There may be bugs in it
 
 1. Tell `ocamlbuild` to use batteries through a `_tags` file:
     `<*>: package(batteries), thread`
-2. Use `open Batteries_uni` in your source files to allow referring to `BatFoo` as just `Foo`.  This also integrates BatList and all other stdlib-extensions into the standard module names.
+2. Use `open Batteries` in your source files to allow referring to `BatFoo` as just `Foo`.  This also integrates BatList and all other stdlib-extensions into the standard module names.
 3. Compile with `ocamlbuild -use-ocamlfind foo.byte` where `foo.ml` is the name of your main module file.
 
 ###OCaml 3.10 to 3.11
