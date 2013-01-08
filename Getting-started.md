@@ -1,8 +1,8 @@
-A trivial project using batteries:
+A trivial project using batteries 2.0:
 
 ```ocaml
 (* euler001.ml *)
-open Batteries_uni
+open Batteries
 
 let main () =
   (1--999) (* the enum that counts from 1 to 999 *)
@@ -14,11 +14,10 @@ let () = main ()
 ```
 
 To compile this program, run `ocamlfind ocamlc -package batteries -linkpkg euler001.ml -o euler001`.  
-To use the syntax extensions included in batteries, run `ocamlfind ocamlc -package batteries -package batteries.syntax -syntax camlp4o -linkpkg foo.ml -o foo`.
 
 If you have a larger project, ocamlbuild and OMake both work well with batteries.
 
-## Warning about 'open'
+## Warning about 'open' in Batteries 1.x
 
 Batteries 1.x has two main modules: `Batteries_uni` for compiling without threads and `Batteries` for compiling with threads.  Since compiling without threads is the default, you may get the error 
 
@@ -37,7 +36,6 @@ Ocamlbuild comes with support for findlib since 3.12.0.  There may be bugs in it
     `<*>: package(batteries), thread`
 2. Use `open Batteries_uni` in your source files to allow referring to `BatFoo` as just `Foo`.  This also integrates BatList and all other stdlib-extensions into the standard module names.
 3. Compile with `ocamlbuild -use-ocamlfind foo.byte` where `foo.ml` is the name of your main module file.
-4. To use Batteries' [[Syntax Extensions]], add `package(batteries.syntax), syntax(camlp4o)` to your `_tags` file.
 
 ###OCaml 3.10 to 3.11
 1. Use a findlib-enabled "myocamlbuild.ml":https://github.com/ocaml-batteries-team/batteries-included/blob/master/examples/benchmark/myocamlbuild.ml
@@ -46,7 +44,6 @@ Ocamlbuild comes with support for findlib since 3.12.0.  There may be bugs in it
     `<*>: pkg_batteries,pkg_threads`
 3. Use `open Batteries` in your source files to allow referring to `BatFoo` as just `Foo`.  This also integrates BatList and all other stdlib-extensions into the standard module names.
 4. Compile with `ocamlbuild foo.byte` where `foo` is the name of your main module.
-5. To use Batteries' [[Syntax Extensions]], add `pkg_batteries.syntax, syntax_camlp4o` to your `_tags` file.
 
 ##OMake
 
@@ -71,34 +68,7 @@ To use Batteries with [[ocamlscript|http://martin.jambon.free.fr/ocamlscript.htm
 (* Compile and link with Batteries *)
 Ocaml.packs := ["batteries"];;
 --
-open Batteries_uni
-
-let () = print_endline "Hello world!"
-```
-
-Using syntax extensions is relatively straightforward:
-
-```ocaml
-#!/usr/bin/env ocamlscript
-
-Ocaml.packs := ["batteries"; "batteries.pa_string.syntax"];;
---
-open Batteries_uni
-
-let () = Print.printf p"Hello!  Here's a list: %{int list}\n" [1; 2; 3]
-```
-
-Finally, bring in threaded Batteries and turn on debugging symbols for backtraces.  This example doesn't use threads, but shows how to write something with ocamlscript using threaded Batteries:
-
-```ocaml
-#!/usr/bin/env ocamlscript
-
-(* Extra compilation arguments required for threads and debugging symbols *)
-Common.extra_args := ["-thread"; "-g"];;
-Ocaml.packs := ["threads"; "batteries"];;
---
 open Batteries
 
-(* Print a few integers *)
-let () = iter (fun x -> Printf.printf "%d\n" x) (1 -- 10)
+let () = print_endline "Hello world!"
 ```
