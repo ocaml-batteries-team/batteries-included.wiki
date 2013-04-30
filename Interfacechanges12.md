@@ -1,6 +1,6 @@
 # Non-backwards-compatible changes:
 * `Batteries_uni` is dead.  Always `open Batteries` (unless accessing `BatFoo` directly to minimize executable size).
-* All syntax extensions removed (pa_comprehension, estring, pa_lazylist).  These can be put in an external project for continued usage. **Max Mouratov has packaged [pa_comprehension](https://bitbucket.org/mrm/pa_comprehension/)**
+* All syntax extensions removed (pa_comprehension, estring, pa_lazylist).  These can be put in an external project for continued usage. **Max Mouratov has packaged [pa_comprehension](https://bitbucket.org/cakeplus/pa_comprehension/)**.
 * BatPrint and related printing functionality that depended on estring is removed.  Use `print` functions in each module to build printers and `%a` to include in printf.
 * The inconsistently available `sprint` functions are removed in favor of `BatIO.to_string`, which turns any printing function to have string output.
 * `List.make_compare` and `Array.make_compare` are renamed to `compare`.
