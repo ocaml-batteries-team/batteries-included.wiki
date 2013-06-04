@@ -4,7 +4,7 @@ h2. Using Batteries
 
 [[Installing Batteries]] documents how to install Batteries and [[Getting Started]] documents using it in your code. 
 
-There are a number of [[New APIs]] provided in Batteries, and sometimes it's confusing when to use each.  Primary of these are the [[ListTypes]] which are similar to OCaml's builtin list.  Also included are a number of [[Syntax Extensions]] that provide list(and more) comprehensions and enhanced string literals for ropes/unicode strings and for printf strings.
+There are a number of [[New APIs]] provided in Batteries, and sometimes it's confusing when to use each.  Primary of these are the [[ListTypes]] which are similar to OCaml's builtin list.
 
 A [[Comparison Matrix]] of Batteries Included and other stdlibs and extensions.
 
