@@ -1,11 +1,11 @@
 *Comparison Matrix*
 
 |Feature|Batteries|JaneStreet Core|CDK|
-| Polymprohic map,set| Y | Y |   |
+|Polymorphic map,set| Y | Y |   |
 |Unicode Ropes      | Y |   |   |
 |generic IO         | Y | ? |   |
 |BigString          |   | Y |   |
 |Random-Access list |   |   | Y |
-| Enumerations      | Y |   |   |
+|Enumerations       | Y |   |   |
 
 
