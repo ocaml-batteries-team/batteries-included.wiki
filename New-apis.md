@@ -3,26 +3,7 @@
 ## Combinators
 ### Pipeline Operator `(|>)`
 This operator is commonly used to give code a dataflow structure.
-Instead of 
-
-    let b = f1 a in
-    let c = f2 b in
-    let d = f3 c in
-    f4 d
-
-which has lots of extra syntax to name values that won't ever be used again or
-
-    let d = f4 (f3 (f2 (f1 a))) in
-
-which has lots of parentheses and has the functions written in reverse order, one can use the `(|>)` operator and write
-
-    f1 a |> f2 |> f3 |> f4
-
-The `(|>)` operator becomes like a typed unix pipe, feeding the result on the left to the function on the right.  It reduces the need for unnecessary parentheses and puts the computation in the order of actual evaluation.
-
-This function is defined as
-
-    let (|>) x f = f x
+Since 4.01 this is included in standard OCaml.
 
 ## Enum
 Everything converts to and from an Enum, an efficient enumeration type.
