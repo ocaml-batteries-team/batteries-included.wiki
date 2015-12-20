@@ -5,7 +5,7 @@ Batteries is packaged in several distributions and package systems (some may hav
 * "OPAM":http://opam.ocamlpro.com/ (opam install batteries)
 * "GODI":http://godi.camlcity.org/godi/toc/toc-3.11.html
 * "Debian":http://packages.debian.org/source/sid/ocaml-batteries
-* "Ubuntu":http://packages.ubuntu.com/source/lucid/ocaml-batteries
+* "Ubuntu":http://packages.ubuntu.com/search?keywords=ocaml+batteries&searchon=names
 * Gentoo via "this overlay":http://github.com/Zert/zert-portage/raw/master/layman-list.xml ("announcement":http://tech.groups.yahoo.com/group/ocaml_beginners/message/12064)
 * "Arch":http://aur.archlinux.org/packages.php?ID=21560
 
