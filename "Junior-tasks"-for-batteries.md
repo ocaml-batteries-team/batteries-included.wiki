@@ -49,18 +49,6 @@ If you want more: you can also add `compare`. On the longer term, it
 would be helpful to check if other modules lack those functions,
 especially when polymorphic equality/comparison is not appropriate.
 
-### String.replace
-
-String.replace implementation is inefficient, as it uses the (^)
-operator several times, which copies string needlessly. We would
-like something more efficient, without being too complex (as we will
-have to maintain that code).
-
-Some pointers: [BatString.ml][], [BatString.mli][]
-
-[BatString.ml]: https://github.com/ocaml-batteries-team/batteries-included/blob/master/src/batString.ml#L541
-[BatString.mli]: https://github.com/ocaml-batteries-team/batteries-included/blob/master/src/batString.mli#L358
-
 ### Map.add
 
 The `add` function of the `Map` module add a (key, value) pair to
