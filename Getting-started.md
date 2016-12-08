@@ -52,7 +52,7 @@ To load batteries included in your toplevel, copy the `ocamlinit` file from the 
 
 ## ocamlscript
 
-To use Batteries with [[ocamlscript|http://martin.jambon.free.fr/ocamlscript.html]], you only need to include the appropriate findlib package(s).
+To use Batteries with [[ocamlscript|https://github.com/mjambon/ocamlscript]], you only need to include the appropriate findlib package(s).
 
 ```ocaml
 #!/usr/bin/env ocamlscript
