@@ -48,7 +48,7 @@ OCAMLFLAGS += -thread
 
 ## Toplevel
 
-To load batteries included in your toplevel, copy the `ocamlinit` file from the batteries source tree to `~/.ocamlinit` and it will auto-load ocamlfind and the syntax extensions.  You should see a graphical banner indicating that batteries is loaded.
+To load batteries included in your toplevel, copy the [`ocamlinit` file](https://github.com/ocaml-batteries-team/batteries-included/blob/master/ocamlinit) from the batteries source tree to `~/.ocamlinit` and it will auto-load ocamlfind and the syntax extensions.  You should see a graphical banner indicating that batteries is loaded.
 
 ## ocamlscript
 
