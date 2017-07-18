@@ -16,9 +16,9 @@ Use comments liberally.
 
 Faster is usually preferred over simpler, although faster and wrong loses.
 
-Use labeled parameters liberally.  `~f` for functions, `~x0` for folding initialization values (what other common labels?)
+Use labeled parameters liberally.  `~f` for functions, `~init` for folding initialization values (what other common labels?). For examples, have a look at the `Labels` submodules for [`BatList`](https://github.com/ocaml-batteries-team/batteries-included/blob/master/src/batList.mlv) or [`BatArray`](https://github.com/ocaml-batteries-team/batteries-included/blob/master/src/batArray.mlv).
 
-When reasonable, give the main data structure in a consistent argument location (always first argument, always last argument)
+When reasonable, give the main data structure in a consistent argument location (always first argument, always last argument) -- sticking to the always last argument convention makes working with the pipe operator `|>` easier.
 
 # Git Branches
 `master` is where day-to-day development goes.  Backwards incompatible changes should not be done here.  Backwards incompatible commits need to be applied to the next major release.  As such, they should be applied in the `v2` (or `v3`, etc.) branch.  This branch pulls from `master` from time to time.
