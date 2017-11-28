@@ -21,7 +21,7 @@ The simplest on-demand sequences are built out of just functions: a sequence is 
 
 `LazyList` adds memoization: if you have the same sequence value and ask for its head element twice, `Seq` will call the function twice which may incur some recomputation. `LazyList` values are memoized, so that on the second call they are not recomputed but just returned directly (but this requires some book-keeping that has some performance impact). If you are going to access the same elements several times, `LazyList` may be better.
 
-`Enum`, on the contrary, is "more imperative": once you access an element once, it is consumed, removed from the enum, and you cannot get it back.  This in theory guarantees a nice memory property: You cannot leak memory by mistakenly keeping a reference to the head of the sequence.
+`Enum`, on the contrary, is "more imperative": when you access an element once, it is consumed, removed from the enum, and you cannot get it back.  This in theory guarantees a nice memory property: You cannot leak memory by mistakenly keeping a reference to the head of the sequence.
 
 
 ## Lazylist
